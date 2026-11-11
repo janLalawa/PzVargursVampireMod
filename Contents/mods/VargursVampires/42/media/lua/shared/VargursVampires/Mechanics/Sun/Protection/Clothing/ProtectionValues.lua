@@ -35,6 +35,10 @@ local ProtectionValues = {
         FaceCover = {
             transmissionMultiplier = 0.25,
         },
+        ReducedHeadwear = {
+            transmissionMultiplier = 0.90,
+            ExtraProtectionAreas = { "Head" },
+        },
         WideBrimHat = {
             transmissionMultiplier = 0.15,
             ExtraProtectionAreas = {
@@ -75,6 +79,10 @@ local ProtectionValues = {
         ["Base.Hat_BonnieHat_MiliusCamo"] = { profile = "WideBrimHat" },
         ["Base.Hat_BonnieHat_TigerStripeCamo"] = { profile = "WideBrimHat" },
         ["Base.Hat_BonnieHat_DesertCamo"] = { profile = "WideBrimHat" },
+        ["Base.Hat_Witch"] = { profile = "WideBrimHat" },
+        ["Base.Hat_Wizard"] = { profile = "WideBrimHat" },
+        ["Base.Hat_Sweatband"] = { profile = "ReducedHeadwear" },
+        ["Base.Hat_SurgicalCap"] = { profile = "ReducedHeadwear" },
     },
     regionProfiles = {
         Standard = {
@@ -168,7 +176,16 @@ end
 ---@param fullType string
 ---@return VargursClothingItemOverride
 function ProtectionValues.getItemOverride(fullType)
-    local itemOverride = ProtectionValues.itemOverrides[fullType] or {}
+    local itemOverride = ProtectionValues.itemOverrides[fullType]
+    local reducedHeadwear = fullType:match("^Base%.Hat_BaseballCap")
+        or fullType:match("^Base%.Hat_Beret")
+        or fullType == "Base.Hat_ChefHat"
+        or fullType:match("^Base%.Hat_PartyHat")
+        or fullType:match("^Base%.Hat_Visor")
+    if not itemOverride and reducedHeadwear then
+        itemOverride = { profile = "ReducedHeadwear" }
+    end
+    itemOverride = itemOverride or {}
     local profile = {}
     if itemOverride.profile then
         local source = assert(ProtectionValues.clothingProfiles[itemOverride.profile], "Unknown sun clothing profile: " .. itemOverride.profile)

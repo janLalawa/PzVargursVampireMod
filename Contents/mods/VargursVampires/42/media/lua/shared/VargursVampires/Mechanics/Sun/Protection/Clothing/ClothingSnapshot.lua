@@ -34,7 +34,7 @@ local function captureGarment(regionsByIndex, regionsByName, item)
 
     local coveredParts = item:getCoveredParts()
     local visual = item:getVisual()
-    if not coveredParts or not visual then
+    if not visual then
         return
     end
 
@@ -43,13 +43,15 @@ local function captureGarment(regionsByIndex, regionsByName, item)
     local windResistance = garmentWindResistance(item)
     local insulation = garmentInsulation(item)
     local coveredRegions = {}
-    for partIndex = 0, coveredParts:size() - 1 do
-        local bodyPart = coveredParts:get(partIndex)
-        local region = regionsByIndex[bodyPart:index()]
-        if region and not coveredRegions[region] then
-            coveredRegions[region] = true
-            if visual:getHole(bodyPart) == NO_HOLE then
-                addProtection(region, windResistance, insulation, transmissionMultiplier)
+    if coveredParts then
+        for partIndex = 0, coveredParts:size() - 1 do
+            local bodyPart = coveredParts:get(partIndex)
+            local region = regionsByIndex[bodyPart:index()]
+            if region and not coveredRegions[region] then
+                coveredRegions[region] = true
+                if visual:getHole(bodyPart) == NO_HOLE then
+                    addProtection(region, windResistance, insulation, transmissionMultiplier)
+                end
             end
         end
     end

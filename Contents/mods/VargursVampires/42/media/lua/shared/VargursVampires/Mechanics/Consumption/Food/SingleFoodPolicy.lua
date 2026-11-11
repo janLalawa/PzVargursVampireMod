@@ -37,7 +37,7 @@ function SingleFoodPolicy.consume(player, item, portion, vanillaEat)
     end
 
     local after = FoodConsumptionSnapshot.capture(player, item)
-    local nutritionShare = profile.retainVanillaNutrition and 1.0 or 0.0
+    local nutritionShare = profile.retainVanillaNutrition
 
     FoodConsumptionSnapshot.apply(player, before, after, nutritionShare, profile)
 

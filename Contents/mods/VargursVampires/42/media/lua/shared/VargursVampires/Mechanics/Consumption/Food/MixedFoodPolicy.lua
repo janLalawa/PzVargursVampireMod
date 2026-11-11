@@ -17,9 +17,7 @@ local function foodComposition(item)
 
         local foodType = getItemFoodType(fullType)
         local profile = SustenanceValues.get(foodType, fullType)
-        if profile.retainVanillaNutrition then
-            sustainingHunger = sustainingHunger + hunger
-        end
+        sustainingHunger = sustainingHunger + profile.retainVanillaNutrition * hunger
 
         ConsumptionEffects.accumulate(weightedEffects, profile, hunger)
     end
@@ -45,7 +43,7 @@ local function foodComposition(item)
     end
     local effects = {}
     ConsumptionEffects.accumulate(effects, weightedEffects, 1.0 / totalHunger)
-    return math.max(0.0, math.min(1.0, sustainingHunger / totalHunger)), effects
+    return math.max(0.0, sustainingHunger / totalHunger), effects
 end
 
 local function eatWithoutVanillaSickness(item, vanillaEat)

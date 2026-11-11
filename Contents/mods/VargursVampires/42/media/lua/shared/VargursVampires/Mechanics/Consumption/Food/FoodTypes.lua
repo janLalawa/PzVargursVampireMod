@@ -7,6 +7,7 @@ local sustainingTypes = {
     Insect = true,
     Meat = true,
     Poultry = true,
+    Roe = true,
     Sausage = true,
     Seafood = true,
     Venison = true,
@@ -17,6 +18,10 @@ local sustainingItems = {
     ["Base.DeadBird"] = true,
     ["Base.DeadRabbit"] = true,
     ["Base.DeadSquirrel"] = true,
+    ["Base.BaitFish"] = true,
+    ["Base.FishGuts"] = true,
+    ["Base.FishRoeSac"] = true,
+    ["Base.Tadpole"] = true,
 }
 
 local FoodTypes = {}
