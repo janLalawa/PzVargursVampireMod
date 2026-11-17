@@ -80,6 +80,16 @@ function SunDebugWindow:render()
         formatFactor(model.totalWeightedUV)), rightColumnX, y)
     y = y + lineHeight
 
+    drawText(self, string.format("Dawn: %s  |  Noon: %s  |  Dusk: %s",
+        formatTime(environment.dawn),
+        formatTime(environment.noon),
+        formatTime(environment.dusk)), 12, y)
+    drawText(self, string.format("Game: %s  |  Daylight strength: %s  |  Ambient: %s",
+        environment.isDay and "Day" or "Night",
+        formatFactor(environment.gameDaylightStrength),
+        formatFactor(environment.ambientLight)), rightColumnX, y)
+    y = y + lineHeight
+
     drawText(self, string.format("Weather: cloud %s  |  rain %s  |  fog %s",
         formatFactor(environment.cloudMultiplier),
         formatFactor(environment.rainMultiplier),

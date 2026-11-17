@@ -19,7 +19,7 @@ function BoilingPolicy.canBoil(item)
 
     local raw = Fluid.Get(BoilingPolicy.rawFluidType)
     local boiled = Fluid.Get(BoilingPolicy.boiledFluidType)
-    if not raw or not boiled or not fluids:isPureFluid(raw) or not fluids:canAddFluid(boiled) then
+    if not raw or not boiled or not fluids:contains(raw) then
         return false
     end
 
@@ -41,13 +41,16 @@ function BoilingPolicy.convert(item)
     end
 
     local fluids = item:getFluidContainer()
-    local originalAmount = fluids:getAmount()
-    local amount = originalAmount * BoilingPolicy.yieldFraction
+    local raw = Fluid.Get(BoilingPolicy.rawFluidType)
+    local boiled = Fluid.Get(BoilingPolicy.boiledFluidType)
+    local rawAmount = fluids:getSpecificFluidAmount(raw)
+    local boiledBefore = fluids:getSpecificFluidAmount(boiled)
 
-    fluids:Empty()
-    fluids:addFluid(Fluid.Get(BoilingPolicy.boiledFluidType), amount)
-    if fluids:isEmpty() then
-        fluids:addFluid(Fluid.Get(BoilingPolicy.rawFluidType), originalAmount)
+    -- Remove raw first so the 8-fluid limit and blend checks see the post-boil mixture.
+    fluids:adjustSpecificFluidAmount(raw, 0.0)
+    fluids:addFluid(boiled, rawAmount * BoilingPolicy.yieldFraction)
+    if fluids:getSpecificFluidAmount(boiled) <= boiledBefore then
+        fluids:addFluid(raw, rawAmount)
         return false
     end
 

@@ -7,10 +7,6 @@ local MAX_NORMALIZED_VALUE = 1.0
 local MIDPOINT_DIVISOR = 2.0
 local HALF_CYCLE_RADIANS = math.pi / MIDPOINT_DIVISOR
 
-local function getClimateValues()
-    return getClimateManager():getClimateValuesCopy()
-end
-
 local function clamp(value, minimum, maximum)
     return math.max(minimum, math.min(maximum, value))
 end
@@ -33,11 +29,7 @@ local function noonIntensityBonus(hour, noon)
     return config.sunNoonIntensityBonus * gaussianWeight
 end
 
-local function daylightIntensity(hour, climateValues, currentDaylightStrength)
-    local dawn = climateValues:getDawn()
-    local dusk = climateValues:getDusk()
-    local noon = climateValues:getNoon()
-
+local function daylightIntensity(hour, dawn, noon, dusk, currentDaylightStrength)
     if dawn >= dusk then
         return clamp(applyDaylightCurve(currentDaylightStrength), MIN_NORMALIZED_VALUE, Constants.MAX_SUN_EXPOSURE_MULTIPLIER)
     end
@@ -53,10 +45,34 @@ local function daylightIntensity(hour, climateValues, currentDaylightStrength)
     return clamp(intensityWithNoonBonus, MIN_NORMALIZED_VALUE, Constants.MAX_SUN_EXPOSURE_MULTIPLIER)
 end
 
-function TimeOfDayPolicy.multiplier()
+function TimeOfDayPolicy.capture(includeDebug)
     local climateManager = getClimateManager()
-    local hour = getGameTime():getTimeOfDay()
-    return daylightIntensity(hour, climateManager:getClimateValuesCopy(), climateManager:getDayLightStrength())
+    local gameTime = getGameTime()
+    local hour = gameTime:getTimeOfDay()
+    local season = climateManager:getSeason()
+    local dawn = season:getDawn()
+    local noon = season:getDayHighNoon()
+    local dusk = season:getDusk()
+    local currentDaylightStrength = climateManager:getDayLightStrength()
+    local intensity = daylightIntensity(hour, dawn, noon, dusk, currentDaylightStrength)
+    if not includeDebug then
+        return intensity
+    end
+
+    return intensity, {
+        timeOfDay = hour,
+        dawn = dawn,
+        noon = noon,
+        dusk = dusk,
+        gameDaylightStrength = currentDaylightStrength,
+        ambientLight = climateManager:getAmbient(),
+        isDay = gameTime:isDay(),
+        isNight = gameTime:isNight(),
+    }
+end
+
+function TimeOfDayPolicy.multiplier()
+    return TimeOfDayPolicy.capture(false)
 end
 
 return TimeOfDayPolicy

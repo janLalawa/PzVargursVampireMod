@@ -32,7 +32,7 @@ local function countModItems(player)
 end
 
 local function restorePlayerAdjustments(player, changes)
-    if player:getModData()[HealthRegeneration.baselineKey] ~= nil then
+    if HealthRegeneration.hasBaseline(player) then
         HealthRegeneration.updatePlayer(player)
         changes[#changes + 1] = "restored native health regeneration rates"
     end

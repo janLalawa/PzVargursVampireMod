@@ -3,8 +3,11 @@ local State = require("VargursVampires/PlayerState/State")
 local SunExposure = require("VargursVampires/Mechanics/Sun/SunExposure")
 
 local HealthRegeneration = {}
+-- Legacy ModData key: client transmitModData overwrites it for now!
 local BASELINE_KEY = "vargursVampiresHealthRegenerationBaseline"
 HealthRegeneration.baselineKey = BASELINE_KEY
+
+local baselines = setmetatable({}, { __mode = "k" })
 
 local function readRates(bodyDamage)
     return {
@@ -38,7 +41,10 @@ function HealthRegeneration.updatePlayer(player, exposure)
     end
 
     local modData = player:getModData()
-    local baseline = modData[BASELINE_KEY]
+    if modData[BASELINE_KEY] ~= nil then
+        modData[BASELINE_KEY] = nil
+    end
+    local baseline = baselines[player]
     local bodyDamage = player:getBodyDamage()
     local config = Config.get()
     local shouldApply = config.enabled and not player:isDead() and State.isVampire(player)
@@ -46,7 +52,7 @@ function HealthRegeneration.updatePlayer(player, exposure)
     if shouldApply then
         if not isValidRates(baseline) then
             baseline = readRates(bodyDamage)
-            modData[BASELINE_KEY] = baseline
+            baselines[player] = baseline
         end
         local multiplier = config.vampireHealthRegenMultiplier
         if config.sunDamageEnabled and config.sunDamagePerMinute > 0.0 then
@@ -60,8 +66,14 @@ function HealthRegeneration.updatePlayer(player, exposure)
         if isValidRates(baseline) then
             applyRates(bodyDamage, baseline, 1.0)
         end
-        modData[BASELINE_KEY] = nil
+        baselines[player] = nil
     end
+end
+
+---@param player IsoPlayer
+---@return boolean
+function HealthRegeneration.hasBaseline(player)
+    return baselines[player] ~= nil
 end
 
 return HealthRegeneration

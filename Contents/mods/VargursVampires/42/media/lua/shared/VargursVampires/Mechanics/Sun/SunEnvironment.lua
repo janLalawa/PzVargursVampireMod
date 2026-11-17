@@ -16,6 +16,13 @@ local SUN_RESISTANT_MULTIPLIER = 0.8
 
 ---@class SunEnvironmentDebugSnapshot
 ---@field timeOfDay number
+---@field dawn number
+---@field noon number
+---@field dusk number
+---@field gameDaylightStrength number
+---@field ambientLight number
+---@field isDay boolean
+---@field isNight boolean
 ---@field daylightIntensity number
 ---@field weatherMultiplier number
 ---@field cloudMultiplier number
@@ -52,6 +59,13 @@ function SunEnvironment.capture(player, includeDebug)
         end
         return environment, {
             timeOfDay = 0.0,
+            dawn = 0.0,
+            noon = 0.0,
+            dusk = 0.0,
+            gameDaylightStrength = 0.0,
+            ambientLight = 0.0,
+            isDay = false,
+            isNight = true,
             daylightIntensity = 0.0,
             weatherMultiplier = 0.0,
             cloudMultiplier = 1.0,
@@ -76,7 +90,7 @@ function SunEnvironment.capture(player, includeDebug)
     local vehicleMultiplier = VehiclePolicy.multiplier(player)
     local traitMultiplier = player:hasTrait(SUN_RESISTANT_TRAIT) and SUN_RESISTANT_MULTIPLIER or 1.0
     local configuredUVMultiplier = Config.get().sunEnvironmentalUVMultiplier
-    local daylightIntensity = TimeOfDayPolicy.multiplier()
+    local daylightIntensity, daylightDebug = TimeOfDayPolicy.capture(includeDebug)
     local environment = {
         daylightIntensity = daylightIntensity,
         weatherMultiplier = weatherMultiplier,
@@ -89,7 +103,14 @@ function SunEnvironment.capture(player, includeDebug)
     end
 
     return environment, {
-        timeOfDay = getGameTime():getTimeOfDay(),
+        timeOfDay = daylightDebug.timeOfDay,
+        dawn = daylightDebug.dawn,
+        noon = daylightDebug.noon,
+        dusk = daylightDebug.dusk,
+        gameDaylightStrength = daylightDebug.gameDaylightStrength,
+        ambientLight = daylightDebug.ambientLight,
+        isDay = daylightDebug.isDay,
+        isNight = daylightDebug.isNight,
         daylightIntensity = daylightIntensity,
         weatherMultiplier = weatherMultiplier,
         cloudMultiplier = weatherDebug.cloudMultiplier,
