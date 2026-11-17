@@ -1,0 +1,20 @@
+{
+    "UI_trait_VargursVampires_Vampire": "",
+    "UI_trait_VargursVampires_VampireDesc": "",
+    "UI_trait_VargursVampires_SunResistant": "",
+    "UI_trait_VargursVampires_SunResistantDesc": "",
+    "UI_VargursVampires_BloodExtraction_Extract": "",
+    "UI_VargursVampires_BloodExtraction_Feed": "",
+    "UI_VargursVampires_BloodExtraction_Job": "",
+    "UI_VargursVampires_BloodExtraction_Reason_Corpse": "",
+    "UI_VargursVampires_BloodExtraction_Reason_Extracted": "",
+    "UI_VargursVampires_BloodExtraction_Reason_Depleted": "",
+    "UI_VargursVampires_BloodExtraction_Reason_Full": "",
+    "UI_VargursVampires_BloodExtraction_Reason_Freshness": "",
+    "UI_VargursVampires_BloodExtraction_Reason_Player": "",
+    "UI_VargursVampires_BloodExtraction_Reason_Tool": "",
+    "UI_VargursVampires_BloodExtraction_Reason_Container": "",
+    "UI_VargursVampires_BloodExtraction_Reason_Mixture": "",
+    "UI_VargursVampires_BloodExtraction_Reason_Capacity": "",
+    "UI_VargursVampires_BloodExtraction_Reason_Distance": ""
+}
