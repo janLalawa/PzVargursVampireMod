@@ -56,6 +56,16 @@ option VargursVampires.DarkvisionRange
     translation = VargursVampires_DarkvisionRange,
 }
 
+option VargursVampires.DarkvisionDarknessThreshold
+{
+    type = double,
+    min = 0.0,
+    max = 1.0,
+    default = 0.25,
+    page = VargursVampires,
+    translation = VargursVampires_DarkvisionDarknessThreshold,
+}
+
 option VargursVampires.DarkvisionObjectBrightness
 {
     type = double,
@@ -74,6 +84,16 @@ option VargursVampires.DarkvisionWallBrightness
     default = 0.18,
     page = VargursVampires,
     translation = VargursVampires_DarkvisionWallBrightness,
+}
+
+option VargursVampires.DarkvisionMaxObjectsLit
+{
+    type = integer,
+    min = 0,
+    max = 500,
+    default = 150,
+    page = VargursVampires,
+    translation = VargursVampires_DarkvisionMaxObjectsLit,
 }
 
 option VargursVampires.SunDamageEnabled

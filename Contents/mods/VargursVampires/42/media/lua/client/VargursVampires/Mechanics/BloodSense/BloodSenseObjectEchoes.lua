@@ -1,7 +1,5 @@
 local BloodSenseObjectEchoes = {}
 
-local MAX_OBJECT_ECHOES = 150
-
 function BloodSenseObjectEchoes.getBrightness(object, config)
     if type(object.isWall) == "function" and object:isWall() then
         return config.darkvisionWallBrightness
@@ -77,7 +75,7 @@ local function appendObjectEchoes(object, darknessBySquare, echoes, seenObjects,
     end
 
     local group, groupDarkness = collectCompleteSpriteGroup(object, darknessBySquare, darkness, config)
-    if not group or #echoes + #group > MAX_OBJECT_ECHOES then
+    if not group or #echoes + #group > config.darkvisionMaxObjectsLit then
         return
     end
 
@@ -96,7 +94,7 @@ function BloodSenseObjectEchoes.collect(visibleDarkSquares, config)
     local echoes = {}
     local seenObjects = {}
     for _, entry in ipairs(visibleDarkSquares) do
-        if #echoes >= MAX_OBJECT_ECHOES then
+        if #echoes >= config.darkvisionMaxObjectsLit then
             break
         end
 

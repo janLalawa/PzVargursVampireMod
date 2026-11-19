@@ -4,14 +4,12 @@ local BloodSenseObjectEchoes = require("VargursVampires/Mechanics/BloodSense/Blo
 local BloodSense = {}
 
 local SCAN_INTERVAL_SECONDS = 1.0
-local DARKNESS_THRESHOLD = 0.25
 BloodSense.scanIntervalSeconds = SCAN_INTERVAL_SECONDS
 
-local function getSquareDarkness(square, playerIndex)
+local function getSquareDarkness(square, playerIndex, threshold)
     local lightLevel = square:getLightLevel(playerIndex)
-    if lightLevel < DARKNESS_THRESHOLD then
-        local darkness = DARKNESS_THRESHOLD - lightLevel
-        return math.min(1.0, darkness / DARKNESS_THRESHOLD)
+    if threshold > 0 and lightLevel < threshold then
+        return math.min(1.0, (threshold - lightLevel) / threshold)
     end
 
     return nil
@@ -47,7 +45,8 @@ local function collectScanTargets(cell, player, originX, originY, originZ, playe
     local seenObjects = {}
     local visibleDarkSquares = {}
     local range = config.darkvisionRange
-    local scanObjects = config.darkvisionObjectBrightness > 0 or config.darkvisionWallBrightness > 0
+    local scanObjects = config.darkvisionMaxObjectsLit > 0
+        and (config.darkvisionObjectBrightness > 0 or config.darkvisionWallBrightness > 0)
 
     for x = originX - range, originX + range do
         local xSteps = math.abs(x - originX)
@@ -55,7 +54,7 @@ local function collectScanTargets(cell, player, originX, originY, originZ, playe
 
         for y = originY - remainingYRange, originY + remainingYRange do
             local square = cell:getGridSquare(x, y, originZ)
-            local darkness = square and getSquareDarkness(square, playerIndex)
+            local darkness = square and getSquareDarkness(square, playerIndex, config.darkvisionDarknessThreshold)
 
             if darkness then
                 appendSquareContacts(contacts, seenObjects, square, player)
