@@ -6,8 +6,8 @@
 local animalFluid = "AnimalBlood"
 
 return {
-    zombie = { fluidType = "VargursZombieBlood", minimumYield = 0.15, maximumYield = 0.25 },
-    human = { fluidType = "VargursHumanBlood", minimumYield = 0.30, maximumYield = 0.50 },
+    zombie = { fluidType = "VargursZombieBlood", minimumYield = 0.35, maximumYield = 0.55 },
+    human = { fluidType = "VargursHumanBlood", minimumYield = 0.40, maximumYield = 0.75 },
     animalDefault = { fluidType = animalFluid, minimumYield = 0.15, maximumYield = 0.25 },
     animals = {
         chick = { fluidType = animalFluid, minimumYield = 0.01, maximumYield = 0.02 },

@@ -4,7 +4,7 @@ local BloodSpice = {}
 BloodSpice.itemType = "Base.VargursBloodSpice"
 BloodSpice.fluidAmountPerSeasoning = 0.2
 
-local fluidTypes = { "AnimalBlood", "VargursHumanBlood" }
+local fluidTypes = { "AnimalBlood", "VargursHumanBlood", "VargursBoiledZombieBlood" }
 local nutritionFields = { "calories", "carbohydrates", "proteins", "lipids" }
 local VOLUME_EPSILON = 0.000001
 local SOURCE_VOLUME_SHORTFALL_TOLERANCE = 0.02
