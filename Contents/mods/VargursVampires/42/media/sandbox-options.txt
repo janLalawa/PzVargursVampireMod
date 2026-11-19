@@ -38,6 +38,44 @@ option VargursVampires.VampireHealthRegenMultiplier
     translation = VargursVampires_VampireHealthRegenMultiplier,
 }
 
+option VargursVampires.DarkvisionEnabled
+{
+    type = boolean,
+    default = true,
+    page = VargursVampires,
+    translation = VargursVampires_DarkvisionEnabled,
+}
+
+option VargursVampires.DarkvisionRange
+{
+    type = integer,
+    min = 1,
+    max = 25,
+    default = 12,
+    page = VargursVampires,
+    translation = VargursVampires_DarkvisionRange,
+}
+
+option VargursVampires.DarkvisionObjectBrightness
+{
+    type = double,
+    min = 0.0,
+    max = 1.0,
+    default = 0.55,
+    page = VargursVampires,
+    translation = VargursVampires_DarkvisionObjectBrightness,
+}
+
+option VargursVampires.DarkvisionWallBrightness
+{
+    type = double,
+    min = 0.0,
+    max = 1.0,
+    default = 0.18,
+    page = VargursVampires,
+    translation = VargursVampires_DarkvisionWallBrightness,
+}
+
 option VargursVampires.SunDamageEnabled
 {
     type = boolean,
