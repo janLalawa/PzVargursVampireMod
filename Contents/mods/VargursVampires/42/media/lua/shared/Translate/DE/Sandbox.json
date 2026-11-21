@@ -14,6 +14,8 @@
     "Sandbox_VargursVampires_BloodLoot_tooltip": "Menge an Flaschen mit Menschenblut in medizinischer Beute. Verwendet den Wertebereich der Beutemenge des Grundspiels. Standard: 0.6",
     "Sandbox_VargursVampires_VampireHealthRegenMultiplier": "Multiplikator der Gesundheitsregeneration f\u00fcr Vampire",
     "Sandbox_VargursVampires_VampireHealthRegenMultiplier_tooltip": "Multipliziert die Gesundheitsregeneration des Grundspiels f\u00fcr Vampire. 1.0 verwendet die urspr\u00fcnglichen Raten; 0 deaktiviert diese Regeneration. Standard: 1.5",
+    "Sandbox_VargursVampires_FallDamageReductionEnabled": "Fallschadensminderung f\u00fcr Vampire",
+    "Sandbox_VargursVampires_FallDamageReductionEnabled_tooltip": "Mildert bestimmte St\u00fcrze f\u00fcr Vampire. Deaktivieren, um die normalen Fallschadenregeln zu verwenden.",
     "Sandbox_VargursVampires_DarkvisionEnabled": "Dunkelsicht aktivieren",
     "Sandbox_VargursVampires_DarkvisionEnabled_tooltip": "Erlaubt Vampiren, in der Dunkelheit Charaktere und Objekte in der N\u00e4he wahrzunehmen.",
     "Sandbox_VargursVampires_DarkvisionRange": "Reichweite der Dunkelsicht",

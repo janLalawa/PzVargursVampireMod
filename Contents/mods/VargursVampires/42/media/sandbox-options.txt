@@ -38,6 +38,14 @@ option VargursVampires.VampireHealthRegenMultiplier
     translation = VargursVampires_VampireHealthRegenMultiplier,
 }
 
+option VargursVampires.FallDamageReductionEnabled
+{
+    type = boolean,
+    default = true,
+    page = VargursVampires,
+    translation = VargursVampires_FallDamageReductionEnabled,
+}
+
 option VargursVampires.DarkvisionEnabled
 {
     type = boolean,

@@ -14,6 +14,8 @@
     "Sandbox_VargursVampires_BloodLoot_tooltip": "医療品の戦利品に含まれる人間の血液入りボトルの量です。本体の戦利品量と同じ設定範囲を使用します。初期値: 0.6",
     "Sandbox_VargursVampires_VampireHealthRegenMultiplier": "吸血鬼の体力回復倍率",
     "Sandbox_VargursVampires_VampireHealthRegenMultiplier_tooltip": "吸血鬼の本来の体力回復速度に適用する倍率です。1.0で元の回復速度を使用し、0でこの回復を無効にします。初期値: 1.5",
+    "Sandbox_VargursVampires_FallDamageReductionEnabled": "吸血鬼の落下ダメージ軽減",
+    "Sandbox_VargursVampires_FallDamageReductionEnabled_tooltip": "吸血鬼が一定の高さから落下したときの衝撃を和らげます。無効にすると通常の落下ダメージが適用されます。",
     "Sandbox_VargursVampires_DarkvisionEnabled": "暗視を有効化",
     "Sandbox_VargursVampires_DarkvisionEnabled_tooltip": "吸血鬼が暗闇でも近くのキャラクターや物体を感知できるようにします。",
     "Sandbox_VargursVampires_DarkvisionRange": "暗視の範囲",

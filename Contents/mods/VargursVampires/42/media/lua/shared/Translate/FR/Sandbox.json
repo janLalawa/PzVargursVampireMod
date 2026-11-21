@@ -14,6 +14,8 @@
     "Sandbox_VargursVampires_BloodLoot_tooltip": "Quantité de bouteilles de sang humain trouvées dans le butin médical. Utilise la plage de quantité de butin du jeu de base.Valeur par défaut : 0,6",
     "Sandbox_VargursVampires_VampireHealthRegenMultiplier": "Multiplicateur de régénération de santé des vampires",
     "Sandbox_VargursVampires_VampireHealthRegenMultiplier_tooltip": "Multiplie la régénération naturelle de santé des vampires. Une valeur de 1,0 correspond au taux d'origine, tandis que 0 désactive complètement la régénération. Valeur par défaut : 3",
+    "Sandbox_VargursVampires_FallDamageReductionEnabled": "Vampire Fall Damage Reduction <Needs Translation>",
+    "Sandbox_VargursVampires_FallDamageReductionEnabled_tooltip": "Softens eligible falls for vampires. Turn off to use normal fall damage rules. <Needs Translation>",
     "Sandbox_VargursVampires_DarkvisionEnabled": "Enable Darkvision <Need translation>",
     "Sandbox_VargursVampires_DarkvisionEnabled_tooltip": "Allows vampires to sense characters and nearby objects in darkness. <Need translation>",
     "Sandbox_VargursVampires_DarkvisionRange": "Darkvision Range <Need translation>",
