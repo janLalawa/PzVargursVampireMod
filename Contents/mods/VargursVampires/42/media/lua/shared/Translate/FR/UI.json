@@ -5,6 +5,7 @@
     "UI_trait_VargursVampires_SunResistantDesc": "Réduit les rayons UV du soleil de 20 % et diminue les dégâts causés par le soleil de 20 % supplémentaires.",
     "UI_VargursVampires_BloodExtraction_Extract": "Extraire Le Sang",
     "UI_VargursVampires_BloodExtraction_Feed": "Boire du sang",
+    "UI_VargursVampires_LiveBlood_Extract": "Extraire du sang",
     "UI_VargursVampires_BloodExtraction_Job": "Extraction du sang",
     "UI_VargursVampires_BloodExtraction_Reason_Corpse": "Nécessite un cadavre intact éloigné du feu.",
     "UI_VargursVampires_BloodExtraction_Reason_Extracted": "Le sang a déjà été extrait de ce cadavre.",

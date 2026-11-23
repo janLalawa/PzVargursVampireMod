@@ -5,6 +5,7 @@
     "UI_trait_VargursVampires_SunResistantDesc": "日光から受ける紫外線を20パーセント軽減し、日光ダメージをさらに20パーセント軽減します。",
     "UI_VargursVampires_BloodExtraction_Extract": "血液を採取",
     "UI_VargursVampires_BloodExtraction_Feed": "血液を飲む",
+    "UI_VargursVampires_LiveBlood_Extract": "血液を採取する",
     "UI_VargursVampires_BloodExtraction_Job": "血液を採取中",
     "UI_VargursVampires_BloodExtraction_Reason_Corpse": "火から離れた場所にある、損壊していない死体が必要です。",
     "UI_VargursVampires_BloodExtraction_Reason_Extracted": "この死体からはすでに血液が採取されています。",

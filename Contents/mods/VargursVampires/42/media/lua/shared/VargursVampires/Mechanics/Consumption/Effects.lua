@@ -12,6 +12,7 @@ local pendingNutritionByPlayer = setmetatable({}, { __mode = "k" })
 local statIds = {
     hungerChange = "HUNGER",
     thirstChange = "THIRST",
+    fatigueChange = "FATIGUE",
     enduranceChange = "ENDURANCE",
     foodSicknessChange = "FOOD_SICKNESS",
     poisonChange = "POISON",

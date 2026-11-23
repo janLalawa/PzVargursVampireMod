@@ -14,7 +14,7 @@ local ITEM_TYPES = {
     ["Base.VargursBloodSpice"] = true,
     ["Base.VargursVampiresCorpseResistance"] = true,
 }
-local FLUID_TYPES = { "VargursHumanBlood", "VargursZombieBlood", "VargursBoiledZombieBlood" }
+local FLUID_TYPES = { "VargursHumanBlood", "VargursZombieBlood", "VargursBoiledZombieBlood", "VargursVampireBlood" }
 local MOD_DATA_KEYS = { Constants.STATE_KEY, HealthRegeneration.baselineKey, SunPainAdapter.contributionsKey }
 
 local announced = false

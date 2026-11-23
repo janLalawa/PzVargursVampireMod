@@ -8,6 +8,10 @@ module Base
         {
             Beverage,
         }
+        Properties
+        {
+            ThirstChange = -25.0,
+        }
         BlendWhiteList
         {
             whitelist = true,
@@ -15,6 +19,20 @@ module Base
             {
                 Beverage,
             }
+        }
+    }
+
+    fluid VargursVampireBlood
+    {
+        ColorReference = DarkRed,
+        DisplayName = Fluid_Name_VargursVampireBlood,
+        Categories
+        {
+            Beverage,
+        }
+        Properties
+        {
+            ThirstChange = -25.0,
         }
     }
 
@@ -28,7 +46,7 @@ module Base
         }
         Properties
         {
-            ThirstChange = 0.0,
+            ThirstChange = -25.0,
         }
         Poison
         {
@@ -56,7 +74,7 @@ module Base
         }
         Properties
         {
-            ThirstChange = 0.0,
+            ThirstChange = -25.0,
         }
         Poison
         {

@@ -5,6 +5,7 @@
     "UI_trait_VargursVampires_SunResistantDesc": "Verringert die einfallende UV-Strahlung des Sonnenlichts um 20 Prozent und reduziert den Sonnenschaden zus\u00e4tzlich um 20 Prozent.",
     "UI_VargursVampires_BloodExtraction_Extract": "Blut entnehmen",
     "UI_VargursVampires_BloodExtraction_Feed": "Blut trinken",
+    "UI_VargursVampires_LiveBlood_Extract": "Blut entnehmen",
     "UI_VargursVampires_BloodExtraction_Job": "Blut wird entnommen",
     "UI_VargursVampires_BloodExtraction_Reason_Corpse": "Ben\u00f6tigt eine intakte Leiche abseits von Feuer.",
     "UI_VargursVampires_BloodExtraction_Reason_Extracted": "Dieser Leiche wurde bereits Blut entnommen.",
