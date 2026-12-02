@@ -85,7 +85,16 @@ local vampire = {
 
 ---@type LiquidProfiles
 local nonVampire = {
-    VargursVampireBlood = { generalHealthChange = 100.0 },
+    VargursVampireBlood = {
+        painReduction = 60.0,
+        generalHealthChange = 300.0,
+        intoxicationChange = 150.0,
+        panicChange = 125.0,
+        stressChange = 1.0,
+        thirstChange = -0.8,
+        hungerChange = -0.4,
+        foodSicknessChange = 100.0,
+    },
 }
 
 return { vampire = vampire, nonVampire = nonVampire }
