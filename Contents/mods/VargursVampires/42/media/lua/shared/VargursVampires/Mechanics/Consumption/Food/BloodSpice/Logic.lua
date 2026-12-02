@@ -1,4 +1,4 @@
-local LiquidValues = require("VargursVampires/Mechanics/Consumption/Liquid/SustenanceValues")
+local LiquidValues = require("VargursVampires/Mechanics/Consumption/Liquid/SustenanceValues").vampire
 
 local BloodSpice = {}
 BloodSpice.itemType = "Base.VargursBloodSpice"

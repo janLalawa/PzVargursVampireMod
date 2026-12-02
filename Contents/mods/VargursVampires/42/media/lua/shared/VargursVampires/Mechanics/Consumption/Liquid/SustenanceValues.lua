@@ -1,4 +1,6 @@
-return {
+---@alias LiquidProfiles table<string, table<string, number>>
+---@type LiquidProfiles
+local vampire = {
     VargursHumanBlood = {
         painReduction = 60.0,
         calories = 900,
@@ -80,6 +82,13 @@ return {
         unhappinessChange = -40.0,
     },
 }
+
+---@type LiquidProfiles
+local nonVampire = {
+    VargursVampireBlood = { generalHealthChange = 100.0 },
+}
+
+return { vampire = vampire, nonVampire = nonVampire }
 
 --[[ Vanilla Build 42 references (profiles apply per 1.0 fluid unit)
 
