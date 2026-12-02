@@ -16,6 +16,8 @@
     "Sandbox_VargursVampires_VampireHealthRegenMultiplier_tooltip": "Multiplies native health regeneration for vampires. 1.0 uses the original rates; 0 disables this regeneration. Default: 3",
     "Sandbox_VargursVampires_FallDamageReductionEnabled": "Vampire Fall Damage Reduction",
     "Sandbox_VargursVampires_FallDamageReductionEnabled_tooltip": "Softens eligible falls for vampires. Turn off to use normal fall damage rules.",
+    "Sandbox_VargursVampires_VampireSprintSpeedBoost": "Vampire Sprint Speed Boost",
+    "Sandbox_VargursVampires_VampireSprintSpeedBoost_tooltip": "Boosts vampire sprint speed.",
     "Sandbox_VargursVampires_DarkvisionEnabled": "Enable Darkvision",
     "Sandbox_VargursVampires_DarkvisionEnabled_tooltip": "Allows vampires to sense characters and nearby objects in darkness.",
     "Sandbox_VargursVampires_DarkvisionRange": "Darkvision Range",

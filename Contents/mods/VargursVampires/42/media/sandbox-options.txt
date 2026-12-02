@@ -46,6 +46,14 @@ option VargursVampires.FallDamageReductionEnabled
     translation = VargursVampires_FallDamageReductionEnabled,
 }
 
+option VargursVampires.VampireSprintSpeedBoost
+{
+    type = boolean,
+    default = false,
+    page = VargursVampires,
+    translation = VargursVampires_VampireSprintSpeedBoost,
+}
+
 option VargursVampires.DarkvisionEnabled
 {
     type = boolean,
