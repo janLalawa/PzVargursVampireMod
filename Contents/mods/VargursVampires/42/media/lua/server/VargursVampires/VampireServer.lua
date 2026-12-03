@@ -6,6 +6,7 @@ local Config = require("VargursVampires/Infrastructure/Config")
 local VampireService = require("VargursVampires/VampireService")
 local HealthRegeneration = require("VargursVampires/Mechanics/PlayerBuffs/HealthRegeneration")
 local CorpseSicknessResistance = require("VargursVampires/Mechanics/PlayerBuffs/CorpseSicknessResistance")
+local HeatTolerance = require("VargursVampires/Mechanics/PlayerBuffs/HeatTolerance")
 local Uninstall = require("VargursVampires/Uninstall")
 local SECONDS_PER_MINUTE = 60.0
 local SYNC_INTERVAL_REAL_SECONDS = 1.0
@@ -52,6 +53,7 @@ local function onTick()
         if elapsedMinutes > 0.0 then
             exposure = VampireService.updatePlayer(player, elapsedMinutes)
         end
+        HeatTolerance.updatePlayer(player, elapsedMinutes)
         HealthRegeneration.updatePlayer(player, exposure)
         CorpseSicknessResistance.updatePlayer(player)
     end)

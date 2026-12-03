@@ -7,6 +7,8 @@ local function foodComposition(item)
     local components = item:getExtraItems()
     local sustainingHunger = 0.0
     local totalHunger = 0.0
+    local ordinaryPoison = 0.0
+    local hasBlood = false
     local weightedEffects = {}
 
     local function addComponent(fullType)
@@ -18,6 +20,11 @@ local function foodComposition(item)
         local foodType = getItemFoodType(fullType)
         local profile = SustenanceValues.get(foodType, fullType)
         sustainingHunger = sustainingHunger + profile.retainVanillaNutrition * hunger
+        if fullType == "Base.VargursBloodSpice" then
+            hasBlood = true
+        elseif profile == SustenanceValues.incompatible then
+            ordinaryPoison = ordinaryPoison + profile.poisonChange * hunger
+        end
 
         ConsumptionEffects.accumulate(weightedEffects, profile, hunger)
     end
@@ -40,6 +47,10 @@ local function foodComposition(item)
 
     if totalHunger <= 0.0 then
         return 0.0, SustenanceValues.incompatible
+    end
+    if hasBlood then
+        weightedEffects.poisonChange = (weightedEffects.poisonChange or 0.0)
+            - ordinaryPoison * SustenanceValues.bloodSpicePoisonReduction
     end
     local effects = {}
     ConsumptionEffects.accumulate(effects, weightedEffects, 1.0 / totalHunger)

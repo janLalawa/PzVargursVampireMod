@@ -2,6 +2,7 @@ local FoodTypes = require("VargursVampires/Mechanics/Consumption/Food/FoodTypes"
 
 -- Extra amounts for vampires per 10 hunger points consumed (0.10 native hunger reduction).
 local SustenanceValues = {
+    bloodSpicePoisonReduction = 0.35,
     sustaining = {
         retainVanillaNutrition = 1,
         calories = 60.0,
@@ -55,30 +56,32 @@ local SustenanceValues = {
     items = {
         ["Base.VargursBloodSpice"] = {
             retainVanillaNutrition = 1.0,
+            calories = 120.0,
+            proteins = 12.0,
             enduranceChange = 0.1,
             generalHealthChange = 2.5,
-            poisonChange = -10.0,
+            poisonChange = -5.0,
             foodSicknessChange = -5.0,
             stressChange = -0.1,
             unhappinessChange = -0.1,
         },
         ["Base.Garlic"] = {
-            poisonChange = 40.0,
+            poisonChange = 120.0,
             stressChange = 0.7,
             unhappinessChange = 5.0,
         },
         ["Base.PowderedGarlic"] = {
-            poisonChange = 40.0,
+            poisonChange = 120.0,
             stressChange = 0.7,
             unhappinessChange = 5.0,
         },
         ["Base.WildGarlic2"] = {
-            poisonChange = 40.0,
+            poisonChange = 120.0,
             stressChange = 0.7,
             unhappinessChange = 5.0,
         },
         ["Base.WildGarlicDried"] = {
-            poisonChange = 40.0,
+            poisonChange = 120.0,
             stressChange = 0.7,
             unhappinessChange = 5.0,
         },
