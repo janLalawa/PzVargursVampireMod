@@ -8,9 +8,18 @@ local CorpseSicknessResistance = require("VargursVampires/Mechanics/PlayerBuffs/
 local Uninstall = {}
 
 local LOG_PREFIX = "[VargursVampires] Uninstall"
-local TRAIT_IDS = { "vargursvampires:vampire", "vargursvampires:sunresistant" }
+local TRAIT_IDS = {
+    "vargursvampires:vampire", "vargursvampires:dhampir", "vargursvampires:sunresistant",
+    "vargursvampires:humangut", "vargursvampires:gravepalate",
+    "vargursvampires:easilyburned",
+}
 local ITEM_TYPES = {
     ["Base.VargursHumanBloodBottle"] = true,
+    ["Base.VargursVampireBloodBottle"] = true,
+    ["Base.VargursSunscreen50"] = true,
+    ["Base.VargursSunscreen100"] = true,
+    ["Base.VargursSunscreenApplied50"] = true,
+    ["Base.VargursSunscreenApplied100"] = true,
     ["Base.VargursBloodSpice"] = true,
     ["Base.VargursVampiresCorpseResistance"] = true,
 }

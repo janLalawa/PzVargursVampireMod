@@ -23,10 +23,10 @@ local function eatWithRawMeatSafety(item, vanillaEat)
     return result
 end
 
-function SingleFoodPolicy.consume(player, item, portion, vanillaEat)
+function SingleFoodPolicy.consume(player, item, portion, vanillaEat, humanGut, gravePalate)
     local sustainingFood = isSustainingFood(item)
     local rawEligible = sustainingFood and item:isUncooked() and not item:isRotten()
-    local profile = SustenanceValues.get(item:getFoodType(), item:getFullType(), rawEligible)
+    local profile = SustenanceValues.get(item:getFoodType(), item:getFullType(), rawEligible, humanGut, gravePalate)
     local before = FoodConsumptionSnapshot.capture(player, item)
 
     local result

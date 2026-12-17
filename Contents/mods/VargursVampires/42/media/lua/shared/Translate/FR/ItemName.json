@@ -1,4 +1,9 @@
 {
     "Base.VargursBloodSpice": "Sang Frais",
-    "Base.VargursHumanBloodBottle": "Bouteille De Sang Humain"
+    "Base.VargursHumanBloodBottle": "Bouteille De Sang Humain",
+    "Base.VargursVampireBloodBottle": "Vampire Blood Bottle <Needs translation>",
+    "Base.VargursSunscreen50": "SPF 50 Sunscreen <Needs translation>",
+    "Base.VargursSunscreen100": "SPF 100 Sunscreen <Needs translation>",
+    "Base.VargursSunscreenApplied50": "Applied Sunscreen (SPF 50) <Needs translation>",
+    "Base.VargursSunscreenApplied100": "Applied Sunscreen (SPF 100) <Needs translation>"
 }

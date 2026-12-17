@@ -6,6 +6,8 @@ local State = require("VargursVampires/PlayerState/State")
 local ExtractionPolicy = require("VargursVampires/Mechanics/BloodExtraction/ExtractionPolicy")
 local ExtractionAction = require("VargursVampires/Mechanics/BloodExtraction/ExtractionAction")
 local FeedingAction = require("VargursVampires/Mechanics/BloodExtraction/FeedingAction")
+local PlayerFeeding = require("VargursVampires/Mechanics/BloodExtraction/PlayerFeeding")
+local PlayerFeedingAction = require("VargursVampires/Mechanics/BloodExtraction/PlayerFeedingAction")
 ---@type fun(key: string, ...: any): string
 local text = getText
 
@@ -32,6 +34,34 @@ local function hasFluidContainer(item)
     return item:getFluidContainer() ~= nil
 end
 
+local function onBite(player, victim)
+    if PlayerFeeding.canFeed(player, victim) then
+        ISTimedActionQueue.add(PlayerFeedingAction:new(player, victim))
+    end
+end
+
+local function onFillPlayerContextMenu(playerIndex, context, worldobjects, test)
+    local player = getSpecificPlayer(playerIndex)
+    local config = Config.get()
+    if playerIndex ~= 0 or not config.enabled or not config.playerFeedingEnabled
+        or not player or player:isDead() or not State.canFeedOnBlood(player) then
+        return
+    end
+
+    local fetch = ISWorldObjectContextMenu.fetchVars
+    local victim = fetch and fetch.clickedPlayer
+    if not victim or victim == player or victim:isAnimal() or victim:isInvisible() then return end
+    if test then return ISWorldObjectContextMenu.setTest() end
+
+    local option = context:addOption(text("UI_VargursVampires_PlayerFeeding_Bite", victim:getDisplayName()), player, onBite, victim)
+    if not PlayerFeeding.canFeed(player, victim) then
+        option.notAvailable = true
+        local tooltip = ISWorldObjectContextMenu.addToolTip()
+        tooltip.description = text("UI_VargursVampires_PlayerFeeding_Unavailable")
+        option.toolTip = tooltip
+    end
+end
+
 local function onFillWorldObjectContextMenu(playerIndex, context, worldobjects, test)
     local player = getSpecificPlayer(playerIndex)
     local fetch = ISWorldObjectContextMenu.fetchVars
@@ -40,7 +70,7 @@ local function onFillWorldObjectContextMenu(playerIndex, context, worldobjects, 
         not Config.get().enabled
         or not player
         or player:isDead()
-        or not State.isVampire(player)
+        or not State.canFeedOnBlood(player)
         or not corpse
         or not instanceof(corpse, "IsoDeadBody")
     then
@@ -89,4 +119,5 @@ local function onFillWorldObjectContextMenu(playerIndex, context, worldobjects, 
     end
 end
 
+Events.OnFillWorldObjectContextMenu.Add(onFillPlayerContextMenu)
 Events.OnFillWorldObjectContextMenu.Add(onFillWorldObjectContextMenu)

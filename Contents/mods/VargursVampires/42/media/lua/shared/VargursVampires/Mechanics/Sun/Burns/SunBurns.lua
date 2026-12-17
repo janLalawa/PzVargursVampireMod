@@ -3,6 +3,8 @@ local BodyRegions = require("VargursVampires/PlayerState/BodyRegions")
 local Health = require("VargursVampires/PlayerState/Health")
 local SunBurnsPolicy = require("VargursVampires/Mechanics/Sun/Burns/SunBurnsPolicy")
 
+local EASILY_BURNED_TRAIT = CharacterTrait.get(ResourceLocation.of("vargursvampires:easilyburned"))
+local EASILY_BURNED_CHANCE_MULTIPLIER = 20
 local minutesByPlayer = setmetatable({}, { __mode = "k" })
 
 local SunBurns = {}
@@ -47,7 +49,7 @@ end
 
 ---@param model PlayerSunModel
 function SunBurns.updateExposureBurns(player, model, elapsedMinutes)
-    if not player or player:isDead() then
+    if not player or player:isDead() or (model.sunscreenProtection or 0.0) > 0.0 then
         SunBurns.clear(player)
         return
     end
@@ -65,6 +67,10 @@ function SunBurns.updateExposureBurns(player, model, elapsedMinutes)
     if #candidates == 0 then
         SunBurns.clear(player)
         return
+    end
+
+    if player:hasTrait(EASILY_BURNED_TRAIT) then
+        chance = chance * EASILY_BURNED_CHANCE_MULTIPLIER
     end
 
     local minutes = (minutesByPlayer[player] or 0.0) + elapsedMinutes

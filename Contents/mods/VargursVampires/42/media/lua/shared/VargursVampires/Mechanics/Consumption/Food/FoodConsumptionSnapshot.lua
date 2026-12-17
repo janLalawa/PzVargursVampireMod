@@ -34,18 +34,36 @@ function FoodConsumptionSnapshot.adjustments(before, after, nutritionShare, cons
     }
 end
 
-function FoodConsumptionSnapshot.apply(player, before, after, nutritionShare, profile)
+local function consumedHunger(before, after)
     local consumedFraction = 0.0
     if before.remainingHunger ~= 0.0 then
         consumedFraction = math.max(0.0, math.min(1.0, 1.0 - after.remainingHunger / before.remainingHunger))
     end
 
-    local consumedHunger = math.max(0.0, -before.foodHunger) * consumedFraction
-    local effects = FoodConsumptionSnapshot.adjustments(before, after, nutritionShare, consumedHunger)
-    local amount = consumedHunger / Constants.HUNGER_REDUCTION_PER_FOOD_EFFECT_UNIT
+    return math.max(0.0, -before.foodHunger) * consumedFraction
+end
+
+function FoodConsumptionSnapshot.retainVanillaNutrition(player, item, share, vanillaEat)
+    local before = FoodConsumptionSnapshot.capture(player, item)
+    local result = vanillaEat()
+    local after = FoodConsumptionSnapshot.capture(player, item)
+    local effects = FoodConsumptionSnapshot.adjustments(before, after, share, consumedHunger(before, after))
+    effects.foodSicknessChange = nil
+    ConsumptionEffects.apply(player, effects)
+    local gained = math.max(0, after.foodTimer - before.foodTimer)
+    if gained > 0 then
+        ConsumptionEffects.setFoodTimer(player, math.floor(before.foodTimer + gained * share))
+    end
+    return result
+end
+
+function FoodConsumptionSnapshot.apply(player, before, after, nutritionShare, profile)
+    local hunger = consumedHunger(before, after)
+    local effects = FoodConsumptionSnapshot.adjustments(before, after, nutritionShare, hunger)
+    local amount = hunger / Constants.HUNGER_REDUCTION_PER_FOOD_EFFECT_UNIT
     ConsumptionEffects.accumulate(effects, profile, amount)
 
-    local nourishment = math.max(0.0, consumedHunger * nutritionShare - (profile.hungerChange or 0.0) * amount)
+    local nourishment = math.max(0.0, hunger * nutritionShare - (profile.hungerChange or 0.0) * amount)
     ConsumptionEffects.apply(player, effects)
 
     local timer = before.foodTimer

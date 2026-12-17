@@ -1,4 +1,9 @@
 {
     "Base.VargursBloodSpice": "血液",
-    "Base.VargursHumanBloodBottle": "人間の血液入りボトル"
+    "Base.VargursHumanBloodBottle": "人間の血液入りボトル",
+    "Base.VargursVampireBloodBottle": "ヴァンパイアの血液入りボトル",
+    "Base.VargursSunscreen50": "日焼け止め SPF 50",
+    "Base.VargursSunscreen100": "日焼け止め SPF 100",
+    "Base.VargursSunscreenApplied50": "塗布した日焼け止め (SPF 50)",
+    "Base.VargursSunscreenApplied100": "塗布した日焼け止め (SPF 100)"
 }

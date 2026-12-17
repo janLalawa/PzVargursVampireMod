@@ -13,8 +13,35 @@ local LiveBlood = {
     statCosts = { hungerChange = 0.40, thirstChange = 0.35, enduranceChange = -0.30 },
 }
 
-function LiveBlood.fluidType(donor)
-    return State.isVampire(donor) and "VargursVampireBlood" or ExtractionValues.human.fluidType
+local HUMAN_BLOOD = ExtractionValues.human.fluidType
+local VAMPIRE_BLOOD = "VargursVampireBlood"
+local VOLUME_EPSILON = 0.000001
+local humanBlood = { [HUMAN_BLOOD] = 1 }
+local vampireBlood = { [VAMPIRE_BLOOD] = 1 }
+local dhampirBlood = { [HUMAN_BLOOD] = 0.25, [VAMPIRE_BLOOD] = 0.75 }
+
+function LiveBlood.composition(donor)
+    if State.isVampire(donor) then return vampireBlood end
+    if State.isDhampir(donor) then return dhampirBlood end
+    return humanBlood
+end
+
+local function canFill(item, composition)
+    if composition ~= dhampirBlood then
+        return not ExtractionPolicy.containerReason(item, composition == vampireBlood and VAMPIRE_BLOOD or HUMAN_BLOOD)
+    end
+
+    local container = item:getFluidContainer()
+    if not container or item:isSealed() or container:getFreeCapacity() <= VOLUME_EPSILON then return false end
+
+    local total = container:getAmount()
+    for fluidType, share in pairs(composition) do
+        local fluid = Fluid.Get(fluidType)
+        if not fluid or not container:canAddFluid(fluid) then return false end
+        local present = container:contains(fluid) and container:getSpecificFluidAmount(fluid) or 0
+        if math.abs(present - total * share) > VOLUME_EPSILON then return false end
+    end
+    return true
 end
 
 local function findDrawSite(damage)
@@ -38,7 +65,7 @@ function LiveBlood.canExtract(player, item, tool)
     local inventory = player:getInventory()
     return item and inventory:getItemById(item:getID()) == item
         and ExtractionPolicy.isTool(tool) and inventory:getItemById(tool:getID()) == tool
-        and not ExtractionPolicy.containerReason(item, LiveBlood.fluidType(player))
+        and canFill(item, LiveBlood.composition(player))
 end
 
 function LiveBlood.extract(player, item, tool)
@@ -48,10 +75,12 @@ function LiveBlood.extract(player, item, tool)
     local container = item:getFluidContainer()
     local amount = math.min(LiveBlood.maximum, container:getFreeCapacity(),
         (damage:getOverallBodyHealth() - LiveBlood.minimumHealth) / LiveBlood.healthCost)
-    if amount <= 0.000001 then return 0.0 end
+    if amount <= VOLUME_EPSILON then return 0.0 end
 
     local before = container:getAmount()
-    container:addFluid(Fluid.Get(LiveBlood.fluidType(player)), amount)
+    for fluidType, share in pairs(LiveBlood.composition(player)) do
+        container:addFluid(Fluid.Get(fluidType), amount * share)
+    end
     local added = container:getAmount() - before
     if added <= 0.0 then return 0.0 end
 

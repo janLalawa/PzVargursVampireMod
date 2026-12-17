@@ -9,6 +9,19 @@ module Base
         UIName = UI_trait_VargursVampires_Vampire,
         UIDescription = UI_trait_VargursVampires_VampireDesc,
         XPBoosts = Fitness=2;Strength=1;Nimble=1,
+        MutuallyExclusiveTraits = vargursvampires:dhampir,
+    }
+
+    character_trait_definition vargursvampires:dhampir
+    {
+        IsProfessionTrait = false,
+        DisabledInMultiplayer = false,
+        CharacterTrait = vargursvampires:dhampir,
+        Cost = 3,
+        UIName = UI_trait_VargursVampires_Dhampir,
+        UIDescription = UI_trait_VargursVampires_DhampirDesc,
+        XPBoosts = Strength=1,
+        MutuallyExclusiveTraits = vargursvampires:vampire,
     }
 
     character_trait_definition vargursvampires:sunresistant
@@ -19,5 +32,35 @@ module Base
         Cost = 4,
         UIName = UI_trait_VargursVampires_SunResistant,
         UIDescription = UI_trait_VargursVampires_SunResistantDesc,
+    }
+
+    character_trait_definition vargursvampires:easilyburned
+    {
+        IsProfessionTrait = false,
+        DisabledInMultiplayer = false,
+        CharacterTrait = vargursvampires:easilyburned,
+        Cost = -4,
+        UIName = UI_trait_VargursVampires_EasilyBurned,
+        UIDescription = UI_trait_VargursVampires_EasilyBurnedDesc,
+    }
+
+    character_trait_definition vargursvampires:humangut
+    {
+        IsProfessionTrait = false,
+        DisabledInMultiplayer = false,
+        CharacterTrait = vargursvampires:humangut,
+        Cost = 4,
+        UIName = UI_trait_VargursVampires_HumanGut,
+        UIDescription = UI_trait_VargursVampires_HumanGutDesc,
+    }
+
+    character_trait_definition vargursvampires:gravepalate
+    {
+        IsProfessionTrait = false,
+        DisabledInMultiplayer = false,
+        CharacterTrait = vargursvampires:gravepalate,
+        Cost = 2,
+        UIName = UI_trait_VargursVampires_GravePalate,
+        UIDescription = UI_trait_VargursVampires_GravePalateDesc,
     }
 }

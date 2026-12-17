@@ -45,6 +45,21 @@ function State.isVampire(player)
     return VampireTrait.has(player)
 end
 
+function State.isDhampir(player)
+    if not player then return false end
+    local trait = CharacterTrait.get(ResourceLocation.of("vargursvampires:dhampir"))
+    return trait ~= nil and player:hasTrait(trait)
+end
+
+function State.canFeedOnBlood(player)
+    return State.isVampire(player) or State.isDhampir(player)
+end
+
+function State.hasGravePalate(player)
+    local trait = CharacterTrait.get(ResourceLocation.of("vargursvampires:gravepalate"))
+    return trait ~= nil and player ~= nil and player:hasTrait(trait) and State.canFeedOnBlood(player)
+end
+
 function State.getSunStress(player)
     local data = getModData(player)
     local state = data and data[Constants.STATE_KEY]

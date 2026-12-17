@@ -1,3 +1,7 @@
 CharacterTrait.register("vargursvampires:vampire")
+CharacterTrait.register("vargursvampires:dhampir")
 CharacterTrait.register("vargursvampires:sunresistant")
+CharacterTrait.register("vargursvampires:humangut")
+CharacterTrait.register("vargursvampires:gravepalate")
+CharacterTrait.register("vargursvampires:easilyburned")
 ItemBodyLocation.register("vargursvampires:corpseresistance")

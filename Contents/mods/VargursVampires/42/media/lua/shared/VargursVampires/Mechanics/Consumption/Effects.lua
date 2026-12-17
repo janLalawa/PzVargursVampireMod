@@ -2,6 +2,7 @@ local ConsumptionEffects = {}
 local Health = require("VargursVampires/PlayerState/Health")
 local State = require("VargursVampires/PlayerState/State")
 local Network = require("VargursVampires/Infrastructure/Network")
+local SunEndurance = require("VargursVampires/Mechanics/Sun/SunEndurance")
 local IRON_GUT_TRAIT = CharacterTrait.IRON_GUT
 local WEAK_STOMACH_TRAIT = CharacterTrait.WEAK_STOMACH
 ---@type table<IsoPlayer, table<string, boolean>|nil>
@@ -81,16 +82,13 @@ function ConsumptionEffects.apply(player, changes, amount)
 
         if change ~= 0.0 then
             local stat = CharacterStat[statId] --[[@as CharacterStat]]
-            local value = stats:get(stat) + change
-            stats:set(stat, stat:clamp(value))
-            if isServer() then
-                local pendingStats = pendingStatsByPlayer[player]
-                if not pendingStats then
-                    pendingStats = {}
-                    pendingStatsByPlayer[player] = pendingStats
-                end
-                pendingStats[statId] = true
+            local before = stats:get(stat)
+            local value = stat:clamp(before + change)
+            stats:set(stat, value)
+            if statId == "ENDURANCE" then
+                SunEndurance.preserveChange(player, value - before)
             end
+            ConsumptionEffects.queueStatSync(player, statId)
         end
     end
 
@@ -118,6 +116,16 @@ function ConsumptionEffects.apply(player, changes, amount)
         bodyDamage:setPainReduction(bodyDamage:getPainReduction() + painReduction)
         Health.queueSync(player)
     end
+end
+
+function ConsumptionEffects.queueStatSync(player, statId)
+    if not isServer() then return end
+    local pendingStats = pendingStatsByPlayer[player]
+    if not pendingStats then
+        pendingStats = {}
+        pendingStatsByPlayer[player] = pendingStats
+    end
+    pendingStats[statId] = true
 end
 
 function ConsumptionEffects.syncPlayer(player)

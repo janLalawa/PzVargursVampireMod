@@ -9,6 +9,7 @@ local SunBurns = require("VargursVampires/Mechanics/Sun/Burns/SunBurns")
 local ConsumptionEffects = require("VargursVampires/Mechanics/Consumption/Effects")
 local SunEnvironment = require("VargursVampires/Mechanics/Sun/SunEnvironment")
 local SunStress = require("VargursVampires/Mechanics/Sun/Stress/SunStress")
+local Sunscreen = require("VargursVampires/Mechanics/Sun/Sunscreen")
 ---@type VargursVampiresNetwork
 local Network = require("VargursVampires/Infrastructure/Network")
 
@@ -32,7 +33,7 @@ local function clearSunPainAndBurnProgress(player, state)
     applySunPain(player, {})
 end
 
-local function updateSunExposure(player, state, elapsedMinutes)
+local function updateSunExposure(player, state, elapsedMinutes, sunscreenProtection)
     if not Config.get().sunDamageEnabled then
         clearSunPainAndBurnProgress(player, state)
         return
@@ -41,13 +42,14 @@ local function updateSunExposure(player, state, elapsedMinutes)
     local config = Config.get()
     local environment = SunEnvironment.capture(player)
     if config.sunDamagePerMinute > 0.0 then
-        local environmentalUV = SunExposure.environmentalUV(environment, config.sunEnvironmentalUVMultiplier)
+        local environmentalUV = SunExposure.environmentalUV(environment, config.sunEnvironmentalUVMultiplier, sunscreenProtection)
         State.setSunStress(player, SunStress.update(state.sunStress, environmentalUV, elapsedMinutes))
     end
     local model = SunExposure.sampleWithInputs(player, {
         environment = environment,
         config = config,
         stress = config.sunDamagePerMinute > 0.0 and state.sunStress or nil,
+        sunscreenProtection = sunscreenProtection,
         previousPain = state.sunPainRecovery,
     })
     SunEffectCalculator.calculate(model, elapsedMinutes, config, player:getBodyDamage():getOverallBodyHealth())
@@ -84,6 +86,7 @@ function VampireService.updatePlayer(player, elapsedMinutes)
     end
 
     local state = State.get(player)
+    local sunscreenProtection = elapsedMinutes > 0.0 and Sunscreen.update(player, elapsedMinutes) or 0.0
     if not state or not State.isVampire(player) then
         clearSunPainAndBurnProgress(player, state)
         return
@@ -93,7 +96,7 @@ function VampireService.updatePlayer(player, elapsedMinutes)
         return
     end
 
-    return updateSunExposure(player, state, elapsedMinutes)
+    return updateSunExposure(player, state, elapsedMinutes, sunscreenProtection)
 end
 
 function VampireService.syncPlayer(player)

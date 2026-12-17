@@ -38,6 +38,7 @@ local ProtectionValues = require("VargursVampires/Mechanics/Sun/Protection/Cloth
 ---@field debug SunExposureDebug|nil
 ---@field clothingMultiplier number Calculated by the clothing policy.
 ---@field traitDamageMultiplier number Calculated by the exposure policy.
+---@field sunscreenProtection? number Fraction of incoming UV blocked by sunscreen.
 
 local SunModel = {}
 

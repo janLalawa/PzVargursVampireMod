@@ -86,7 +86,7 @@ local function canAccessCorpse(player, corpse, requireReach)
     if not Config.get().enabled or not player or player:isDead() or player:getVehicle() then
         return false, "Player"
     end
-    if not State.isVampire(player) then
+    if not State.canFeedOnBlood(player) then
         return false, "Vampire"
     end
 
@@ -211,7 +211,7 @@ function ExtractionPolicy.feed(player, corpse)
         before = container:getAmount()
         if before > VOLUME_EPSILON then
             LiquidPolicy.consumeFluid(player, container, function()
-                return player:DrinkFluid(container, 1.0, false)
+                return LiquidPolicy.drink(player, container, 1.0, false)
             end)
         end
     end)

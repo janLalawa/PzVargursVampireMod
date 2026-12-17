@@ -1,4 +1,5 @@
 local Config = require("VargursVampires/Infrastructure/Config")
+local State = require("VargursVampires/PlayerState/State")
 local VampireTrait = require("VargursVampires/PlayerState/VampireTrait")
 
 local VampireTurning = {}
@@ -10,7 +11,7 @@ local doseByAction = setmetatable({}, { __mode = "k" })
 ---@param consumed table<string, number>
 function VampireTurning.observeDrink(action, consumed)
     local amount = consumed.VargursVampireBlood
-    if not amount or VampireTrait.has(action.character) then
+    if not amount or State.canFeedOnBlood(action.character) then
         return
     end
 

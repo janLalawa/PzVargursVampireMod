@@ -24,4 +24,29 @@ module Base
             }
         }
     }
+
+    item VargursVampireBloodBottle
+    {
+        DisplayName = Vampire Blood Bottle,
+        DisplayCategory = Food,
+        ItemType = base:normal,
+        Weight = 0.3,
+        Icon = Wine,
+        IconFluidMask = Wine_Mask,
+        StaticModel = WhiteWineBottle,
+        WorldStaticModel = WineWhiteGround,
+        Tags = base:glass;base:glassbottle;base:cookable,
+        component FluidContainer
+        {
+            ContainerName = BottleGlass,
+            Capacity = 1.0,
+            InitialPercent = 1.0,
+            InputLocked = true,
+            CustomDrinkSound = DrinkingFromBottleGlass,
+            Fluids
+            {
+                fluid = VargursVampireBlood:1.0,
+            }
+        }
+    }
 }

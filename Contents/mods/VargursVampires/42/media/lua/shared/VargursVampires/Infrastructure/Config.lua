@@ -1,11 +1,14 @@
 local defaults = {
     enabled = true,
+    playerFeedingEnabled = true,
+    playerFeedingMaxDamage = 49,
+    playerBiteWoundDuration = 5,
     difficultyPreset = 1,
     uninstall = 0,
     bloodLoot = 0.6,
     vampireHealthRegenMultiplier = 3,
     fallDamageReductionEnabled = true,
-    vampireSprintSpeedBoost = false,
+    vampireSprintSpeedBoost = true,
     darkvisionEnabled = true,
     darkvisionRange = 12,
     darkvisionDarknessThreshold = 0.25,
@@ -55,6 +58,8 @@ local difficultyPresets = {
 }
 
 local bounds = {
+    playerFeedingMaxDamage = { 0.0, 100.0 },
+    playerBiteWoundDuration = { 0.1, 150.0 },
     uninstall = { 0, 1 },
     bloodLoot = { 0.0, 4.0 },
     vampireHealthRegenMultiplier = { 0.0, 10.0 },
@@ -125,6 +130,9 @@ function Config.get()
     local uninstall = numberValue(values, "uninstall", "Uninstall") >= 1
     normalizedConfigCache = {
         enabled = booleanValue(values, "enabled", "Enabled") and not uninstall,
+        playerFeedingEnabled = booleanValue(values, "playerFeedingEnabled", "PlayerFeedingEnabled"),
+        playerFeedingMaxDamage = numberValue(values, "playerFeedingMaxDamage", "PlayerFeedingMaxDamage"),
+        playerBiteWoundDuration = numberValue(values, "playerBiteWoundDuration", "PlayerBiteWoundDuration"),
         difficultyPreset = difficultyValue(values),
         uninstall = uninstall,
         bloodLoot = uninstall and 0.0 or numberValue(values, "bloodLoot", "BloodLoot"),

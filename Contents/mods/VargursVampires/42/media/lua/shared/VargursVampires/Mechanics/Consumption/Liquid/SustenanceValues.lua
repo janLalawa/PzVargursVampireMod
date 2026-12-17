@@ -97,7 +97,24 @@ local nonVampire = {
     },
 }
 
-return { vampire = vampire, nonVampire = nonVampire }
+local gravePalate = {}
+local zombieBloodPenalties = {
+    poisonChange = true, foodSicknessChange = true, stressChange = true,
+    intoxicationChange = true, panicChange = true, unhappinessChange = true,
+}
+for fluidType, profile in pairs(vampire) do
+    if fluidType == "VargursZombieBlood" or fluidType == "VargursBoiledZombieBlood" then
+        local safeProfile = {}
+        for field, value in pairs(profile) do
+            if not zombieBloodPenalties[field] or value <= 0 then safeProfile[field] = value end
+        end
+        gravePalate[fluidType] = safeProfile
+    else
+        gravePalate[fluidType] = profile
+    end
+end
+
+return { vampire = vampire, nonVampire = nonVampire, gravePalate = gravePalate }
 
 --[[ Vanilla Build 42 references (profiles apply per 1.0 fluid unit)
 

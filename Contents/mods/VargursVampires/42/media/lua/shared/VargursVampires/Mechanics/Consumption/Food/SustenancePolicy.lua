@@ -2,6 +2,7 @@ local State = require("VargursVampires/PlayerState/State")
 local MixedFoodPolicy = require("VargursVampires/Mechanics/Consumption/Food/MixedFoodPolicy")
 local SingleFoodPolicy = require("VargursVampires/Mechanics/Consumption/Food/SingleFoodPolicy")
 local SustenanceValues = require("VargursVampires/Mechanics/Consumption/Food/SustenanceValues")
+local FoodConsumptionSnapshot = require("VargursVampires/Mechanics/Consumption/Food/FoodConsumptionSnapshot")
 
 ---@class FoodSustenancePolicy
 local FoodPolicy = {}
@@ -30,14 +31,22 @@ end
 ---@param vanillaEat fun():any
 ---@return any
 function FoodPolicy.consume(player, item, portion, vanillaEat)
-    if (isClient() and not isServer()) or not State.isVampire(player) then
-        return vanillaEat()
+    if isClient() and not isServer() then return vanillaEat() end
+
+    local gravePalate = State.hasGravePalate(player)
+    if not State.isVampire(player) then
+        if not gravePalate or item:getFullType() == SustenanceValues.bloodSpice then return vanillaEat() end
+        local share = isMixedDish(item) and MixedFoodPolicy.gravePalateVanillaShare(item)
+            or SustenanceValues.gravePalateNutritionShare
+        return FoodConsumptionSnapshot.retainVanillaNutrition(player, item, share, vanillaEat)
     end
 
+    local trait = CharacterTrait.get(ResourceLocation.of("vargursvampires:humangut"))
+    local humanGut = trait ~= nil and player:hasTrait(trait)
     if isMixedDish(item) then
-        return MixedFoodPolicy.consume(player, item, portion, vanillaEat)
+        return MixedFoodPolicy.consume(player, item, portion, vanillaEat, humanGut, gravePalate)
     end
-    return SingleFoodPolicy.consume(player, item, portion, vanillaEat)
+    return SingleFoodPolicy.consume(player, item, portion, vanillaEat, humanGut, gravePalate)
 end
 
 return FoodPolicy

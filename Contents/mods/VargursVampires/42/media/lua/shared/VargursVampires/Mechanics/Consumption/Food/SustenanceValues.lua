@@ -1,7 +1,12 @@
 local FoodTypes = require("VargursVampires/Mechanics/Consumption/Food/FoodTypes")
+local HUMAN_GUT_NUTRITION_SHARE = 0.50
+local HUMAN_GUT_POISON_MULTIPLIER = 0.10
+local nutritionFields = { "hungerChange", "calories", "carbohydrates", "proteins", "lipids" }
 
 -- Extra amounts for vampires per 10 hunger points consumed (0.10 native hunger reduction).
 local SustenanceValues = {
+    gravePalateNutritionShare = 0.50,
+    bloodSpice = "Base.VargursBloodSpice",
     bloodSpicePoisonReduction = 0.35,
     sustaining = {
         retainVanillaNutrition = 1,
@@ -88,14 +93,17 @@ local SustenanceValues = {
     },
 }
 
-function SustenanceValues.get(foodType, fullType, rawEligible)
+function SustenanceValues.get(foodType, fullType, rawEligible, humanGut, gravePalate)
     local sustaining = FoodTypes.isSustaining(foodType, fullType)
     local defaults = sustaining and SustenanceValues.sustaining or SustenanceValues.incompatible
     local rawOverride = sustaining and rawEligible and SustenanceValues.sustainingRaw or nil
     local typeOverride = SustenanceValues.foodTypes[foodType]
     local itemOverride = SustenanceValues.items[fullType]
-    if not rawOverride and not typeOverride and not itemOverride then
-        return defaults
+    local hasOverrides = rawOverride or typeOverride or itemOverride
+    local ordinaryIncompatible = not sustaining and not hasOverrides
+    local reduceNutrition = gravePalate and fullType ~= SustenanceValues.bloodSpice
+    if not hasOverrides and not reduceNutrition and (not humanGut or sustaining) then
+        return defaults, ordinaryIncompatible
     end
 
     local profile = {}
@@ -116,7 +124,20 @@ function SustenanceValues.get(foodType, fullType, rawEligible)
         profile[field] = value
     end
 
-    return profile
+    if humanGut and profile.retainVanillaNutrition == 0 then
+        profile.retainVanillaNutrition = HUMAN_GUT_NUTRITION_SHARE
+        profile.poisonChange = profile.poisonChange * HUMAN_GUT_POISON_MULTIPLIER
+    end
+
+    if reduceNutrition then
+        local share = SustenanceValues.gravePalateNutritionShare
+        profile.retainVanillaNutrition = profile.retainVanillaNutrition * share
+        for _, field in ipairs(nutritionFields) do
+            profile[field] = (profile[field] or 0) * share
+        end
+    end
+
+    return profile, ordinaryIncompatible
 end
 
 return SustenanceValues

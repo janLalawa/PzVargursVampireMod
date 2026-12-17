@@ -3,7 +3,7 @@ local FoodConsumptionSnapshot = require("VargursVampires/Mechanics/Consumption/F
 local ConsumptionEffects = require("VargursVampires/Mechanics/Consumption/Effects")
 local SustenanceValues = require("VargursVampires/Mechanics/Consumption/Food/SustenanceValues")
 
-local function foodComposition(item)
+local function foodComposition(item, humanGut, gravePalate, vanillaDiet)
     local components = item:getExtraItems()
     local sustainingHunger = 0.0
     local totalHunger = 0.0
@@ -17,12 +17,18 @@ local function foodComposition(item)
 
         totalHunger = totalHunger + hunger
 
+        if vanillaDiet then
+            local share = fullType == SustenanceValues.bloodSpice and 1 or SustenanceValues.gravePalateNutritionShare
+            sustainingHunger = sustainingHunger + share * hunger
+            return
+        end
+
         local foodType = getItemFoodType(fullType)
-        local profile = SustenanceValues.get(foodType, fullType)
+        local profile, ordinaryIncompatible = SustenanceValues.get(foodType, fullType, nil, humanGut, gravePalate)
         sustainingHunger = sustainingHunger + profile.retainVanillaNutrition * hunger
-        if fullType == "Base.VargursBloodSpice" then
+        if fullType == SustenanceValues.bloodSpice then
             hasBlood = true
-        elseif profile == SustenanceValues.incompatible then
+        elseif ordinaryIncompatible then
             ordinaryPoison = ordinaryPoison + profile.poisonChange * hunger
         end
 
@@ -45,8 +51,12 @@ local function foodComposition(item)
         end
     end
 
+    if vanillaDiet then
+        return totalHunger > 0 and sustainingHunger / totalHunger or SustenanceValues.gravePalateNutritionShare
+    end
     if totalHunger <= 0.0 then
-        return 0.0, SustenanceValues.incompatible
+        local profile = SustenanceValues.get(nil, nil, nil, humanGut, gravePalate)
+        return profile.retainVanillaNutrition, profile
     end
     if hasBlood then
         weightedEffects.poisonChange = (weightedEffects.poisonChange or 0.0)
@@ -72,8 +82,8 @@ local function eatWithoutVanillaSickness(item, vanillaEat)
     return result
 end
 
-function MixedFoodPolicy.consume(player, item, portion, vanillaEat)
-    local nutritionShare, profile = foodComposition(item)
+function MixedFoodPolicy.consume(player, item, portion, vanillaEat, humanGut, gravePalate)
+    local nutritionShare, profile = foodComposition(item, humanGut, gravePalate)
     local before = FoodConsumptionSnapshot.capture(player, item)
     local result = eatWithoutVanillaSickness(item, vanillaEat)
     local after = FoodConsumptionSnapshot.capture(player, item)
@@ -81,6 +91,10 @@ function MixedFoodPolicy.consume(player, item, portion, vanillaEat)
     FoodConsumptionSnapshot.apply(player, before, after, nutritionShare, profile)
 
     return result
+end
+
+function MixedFoodPolicy.gravePalateVanillaShare(item)
+    return foodComposition(item, false, true, true)
 end
 
 return MixedFoodPolicy

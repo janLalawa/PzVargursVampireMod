@@ -7,6 +7,8 @@ local VampireService = require("VargursVampires/VampireService")
 local HealthRegeneration = require("VargursVampires/Mechanics/PlayerBuffs/HealthRegeneration")
 local CorpseSicknessResistance = require("VargursVampires/Mechanics/PlayerBuffs/CorpseSicknessResistance")
 local HeatTolerance = require("VargursVampires/Mechanics/PlayerBuffs/HeatTolerance")
+local SunEndurance = require("VargursVampires/Mechanics/Sun/SunEndurance")
+local ConsumptionEffects = require("VargursVampires/Mechanics/Consumption/Effects")
 local Uninstall = require("VargursVampires/Uninstall")
 local SECONDS_PER_MINUTE = 60.0
 local SYNC_INTERVAL_REAL_SECONDS = 1.0
@@ -43,12 +45,18 @@ local function onEveryOneMinute()
 end
 
 local function onTick()
-    if Config.get().uninstall then
+    local config = Config.get()
+    if config.uninstall then
         return
     end
     local gameTime = getGameTime()
     local elapsedMinutes = gameTime:getGameWorldSecondsSinceLastUpdate() / SECONDS_PER_MINUTE
     eachOnlinePlayer(function(player)
+        if not player then return end
+        if config.enabled and SunEndurance.apply(player) then
+            ConsumptionEffects.queueStatSync(player, "ENDURANCE")
+        end
+        if isServer() or not config.enabled then SunEndurance.capture(player) end
         local exposure
         if elapsedMinutes > 0.0 then
             exposure = VampireService.updatePlayer(player, elapsedMinutes)
@@ -68,3 +76,4 @@ end
 Events.OnCreatePlayer.Add(onCreatePlayer)
 Events.EveryOneMinute.Add(onEveryOneMinute)
 Events.OnTick.Add(onTick)
+if not isServer() then Events.OnPlayerUpdate.Add(SunEndurance.capture) end

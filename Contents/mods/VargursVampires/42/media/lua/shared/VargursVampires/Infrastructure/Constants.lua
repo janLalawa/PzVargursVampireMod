@@ -12,6 +12,9 @@ local Constants = {
     MAX_FOOD_TIMER = 11000.0,
     COMMAND_REQUEST_STATE = "RequestState",
     COMMAND_SYNC_SUN_STRESS = "SyncSunStress",
+    COMMAND_START_PLAYER_FEEDING = "StartPlayerFeeding",
+    COMMAND_STOP_PLAYER_FEEDING = "StopPlayerFeeding",
+    COMMAND_PLAYER_FEEDING_ANIMATION = "PlayerFeedingAnimation",
 }
 
 return Constants

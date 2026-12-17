@@ -4,9 +4,10 @@ local ClothingPolicy = require("VargursVampires/Mechanics/Sun/Protection/Clothin
 local SunEnvironment = require("VargursVampires/Mechanics/Sun/SunEnvironment")
 local SunStress = require("VargursVampires/Mechanics/Sun/Stress/SunStress")
 local State = require("VargursVampires/PlayerState/State")
+local Sunscreen = require("VargursVampires/Mechanics/Sun/Sunscreen")
 
 ---@class VargursSunExposurePolicy
----@field environmentalUV fun(environment: SunEnvironmentSnapshot, environmentalUVMultiplier: number): number
+---@field environmentalUV fun(environment: SunEnvironmentSnapshot, environmentalUVMultiplier: number, sunscreenProtection?: number): number
 ---@field calculate fun(environment: SunEnvironmentSnapshot, model: PlayerSunModel, environmentalUVMultiplier: number, stress?: number): PlayerSunModel
 ---@field captureInputs fun(player: any, previousPain?: table, includeDebug?: boolean): SunExposureInputs
 ---@field sampleWithInputs fun(player: any, inputs: SunExposureInputs): PlayerSunModel
@@ -18,6 +19,7 @@ local State = require("VargursVampires/PlayerState/State")
 ---@field config {sunEnvironmentalUVMultiplier: number}
 ---@field stress? number
 ---@field previousPain? table
+---@field sunscreenProtection? number
 ---@field includeDebug? boolean
 local SunExposure = {}
 
@@ -25,13 +27,14 @@ local function boundedUV(value)
     return math.max(0.0, math.min(Constants.MAX_SUN_EXPOSURE_MULTIPLIER, value))
 end
 
-function SunExposure.environmentalUV(environment, environmentalUVMultiplier)
+function SunExposure.environmentalUV(environment, environmentalUVMultiplier, sunscreenProtection)
     local environmentalUV = environment.daylightIntensity
         * environment.weatherMultiplier
         * environment.vehicleMultiplier
         * environment.positionMultiplier
         * environment.traitMultiplier
         * environmentalUVMultiplier
+        * (1.0 - (sunscreenProtection or 0.0))
     return boundedUV(environmentalUV)
 end
 
@@ -41,7 +44,7 @@ end
 ---@param stress? number
 ---@return PlayerSunModel
 function SunExposure.calculate(environment, model, environmentalUVMultiplier, stress)
-    local environmentalUV = SunExposure.environmentalUV(environment, environmentalUVMultiplier)
+    local environmentalUV = SunExposure.environmentalUV(environment, environmentalUVMultiplier, model.sunscreenProtection)
     local stressMultiplier = stress ~= nil and SunStress.multiplier(stress) or 1.0
     local amplifiedUV = boundedUV(environmentalUV * stressMultiplier)
 
@@ -88,6 +91,7 @@ local function captureInputs(player, previousPain, includeDebug, capturedEnviron
         environmentDebug = environmentDebug,
         config = config,
         stress = stress,
+        sunscreenProtection = config.enabled and Sunscreen.protection(player) or nil,
         previousPain = previousPain,
         includeDebug = includeDebug,
     }
@@ -104,6 +108,7 @@ function SunExposure.sampleWithInputs(player, inputs)
         assert(inputs.environmentDebug, "Sun environment debug snapshot expected")
     end
     local model = ClothingPolicy.sample(player, inputs.previousPain, inputs.includeDebug)
+    model.sunscreenProtection = inputs.sunscreenProtection
     if model.debug then
         model.debug.environment = inputs.environmentDebug
     end
