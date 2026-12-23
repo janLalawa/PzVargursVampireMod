@@ -1,9 +1,9 @@
 {
     "Base.VargursBloodSpice": "Sang Frais",
     "Base.VargursHumanBloodBottle": "Bouteille De Sang Humain",
-    "Base.VargursVampireBloodBottle": "Vampire Blood Bottle <Needs translation>",
-    "Base.VargursSunscreen50": "SPF 50 Sunscreen <Needs translation>",
-    "Base.VargursSunscreen100": "SPF 100 Sunscreen <Needs translation>",
-    "Base.VargursSunscreenApplied50": "Applied Sunscreen (SPF 50) <Needs translation>",
-    "Base.VargursSunscreenApplied100": "Applied Sunscreen (SPF 100) <Needs translation>"
+    "Base.VargursVampireBloodBottle": "Fiole de sang de vampire",
+    "Base.VargursSunscreen50": "Crème solaire FPS 50",
+    "Base.VargursSunscreen100": "Crème solaire FPS 100",
+    "Base.VargursSunscreenApplied50": "Crème solaire appliquée (FPS 50)",
+    "Base.VargursSunscreenApplied100": "Crème solaire appliquée (FPS 100)"
 }
