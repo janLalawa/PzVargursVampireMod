@@ -1,6 +1,6 @@
 local FoodTypes = require("VargursVampires/Mechanics/Consumption/Food/FoodTypes")
 local HUMAN_GUT_NUTRITION_SHARE = 0.50
-local HUMAN_GUT_POISON_MULTIPLIER = 0.10
+local HUMAN_GUT_POISON_MULTIPLIER = 0.50
 local nutritionFields = { "hungerChange", "calories", "carbohydrates", "proteins", "lipids" }
 
 -- Extra amounts for vampires per 10 hunger points consumed (0.10 native hunger reduction).

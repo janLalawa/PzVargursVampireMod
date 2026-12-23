@@ -6,7 +6,7 @@
     "UI_trait_VargursVampires_GravePalate": "Palais macabre",
     "UI_trait_VargursVampires_GravePalateDesc": "Nécessite Vampire ou Dhampire. Le sang de zombie cru et bouilli n'a aucun effet négatif. Les aliments autres que le sang apportent la moitié des nutriments habituels",
     "UI_trait_VargursVampires_HumanGut": "Estomac humain",
-    "UI_trait_VargursVampires_HumanGutDesc": "Nécessite Vampire. La nourriture incompatible apporte 50 % de ses nutriments habituels et n'inflige que 10 % de l'empoisonnement lié au régime vampirique",
+    "UI_trait_VargursVampires_HumanGutDesc": "Nécessite Vampire. La nourriture incompatible apporte 50 % de ses nutriments habituels et n'inflige que 50 % de l'empoisonnement lié au régime vampirique",
     "UI_trait_VargursVampires_SunResistant": "Résistant Au Soleil",
     "UI_trait_VargursVampires_EasilyBurned": "Vulnérable au Soleil",
     "UI_trait_VargursVampires_EasilyBurnedDesc": "La peau totalement exposée a 20 fois plus de risques de brûler au soleil.",

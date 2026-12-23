@@ -6,7 +6,7 @@
     "UI_trait_VargursVampires_GravePalate": "Grave Palate",
     "UI_trait_VargursVampires_GravePalateDesc": "Requires Vampire or Dhampir. Raw and boiled zombie blood have no drawbacks. Food other than blood provides half the nourishment you would normally get.",
     "UI_trait_VargursVampires_HumanGut": "Human Gut",
-    "UI_trait_VargursVampires_HumanGutDesc": "Requires Vampire. Incompatible food provides 50 percent of its normal nutrition and causes only 10 percent of the poison from the vampire diet.",
+    "UI_trait_VargursVampires_HumanGutDesc": "Requires Vampire. Incompatible food provides 50 percent of its normal nutrition and causes only 50 percent of the poison from the vampire diet.",
     "UI_trait_VargursVampires_SunResistant": "Sun Resistant",
     "UI_trait_VargursVampires_EasilyBurned": "Easily Burned",
     "UI_trait_VargursVampires_EasilyBurnedDesc": "Fully exposed skin is 20 times as likely to burn in sunlight.",
