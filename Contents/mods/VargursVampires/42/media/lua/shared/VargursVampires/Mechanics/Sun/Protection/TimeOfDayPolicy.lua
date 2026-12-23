@@ -30,6 +30,10 @@ local function noonIntensityBonus(hour, noon)
 end
 
 local function daylightIntensity(hour, dawn, noon, dusk, currentDaylightStrength)
+    if dawn == 0 and noon == 0 and dusk == 0 then
+        return MIN_NORMALIZED_VALUE
+    end
+
     if dawn >= dusk then
         return clamp(applyDaylightCurve(currentDaylightStrength), MIN_NORMALIZED_VALUE, Constants.MAX_SUN_EXPOSURE_MULTIPLIER)
     end
