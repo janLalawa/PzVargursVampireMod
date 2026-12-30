@@ -14,6 +14,7 @@
     "UI_VargursVampires_BloodExtraction_Extract": "血液を採取",
     "UI_VargursVampires_BloodExtraction_Feed": "血液を飲む",
     "UI_VargursVampires_PlayerFeeding_Bite": "%1に噛みつく",
+    "UI_VargursVampires_NpcBite_Reason_Distance": "噛みつける距離まで近づいてください。",
     "UI_VargursVampires_PlayerFeeding_Unavailable": "噛みつける距離まで近づいてください。このプレイヤーから吸血するには、PvPルールで許可されている必要があります。",
     "UI_VargursVampires_LiveBlood_Extract": "血液を採取する",
     "UI_VargursVampires_ApplySunscreen": "日焼け止めを塗る",

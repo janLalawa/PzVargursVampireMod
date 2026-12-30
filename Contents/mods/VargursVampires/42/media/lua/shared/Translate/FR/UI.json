@@ -14,6 +14,7 @@
     "UI_VargursVampires_BloodExtraction_Extract": "Extraire Le Sang",
     "UI_VargursVampires_BloodExtraction_Feed": "Boire du sang",
     "UI_VargursVampires_PlayerFeeding_Bite": "Mordre",
+    "UI_VargursVampires_NpcBite_Reason_Distance": "Approchez-vous à portée.",
     "UI_VargursVampires_PlayerFeeding_Unavailable": "Approchez-vous à portée. Les règles JcJ doivent autoriser de se nourrir sur ce joueur.",
     "UI_VargursVampires_LiveBlood_Extract": "Extraire du sang",
     "UI_VargursVampires_ApplySunscreen": "Appliquer de la crème solaire",

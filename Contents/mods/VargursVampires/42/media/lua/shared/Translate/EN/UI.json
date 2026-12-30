@@ -14,6 +14,7 @@
     "UI_VargursVampires_BloodExtraction_Extract": "Extract Blood",
     "UI_VargursVampires_BloodExtraction_Feed": "Drink Blood",
     "UI_VargursVampires_PlayerFeeding_Bite": "Bite %1",
+    "UI_VargursVampires_NpcBite_Reason_Distance": "Move within reach.",
     "UI_VargursVampires_PlayerFeeding_Unavailable": "Move within reach. PvP rules must allow feeding on this player.",
     "UI_VargursVampires_LiveBlood_Extract": "Extract Blood",
     "UI_VargursVampires_ApplySunscreen": "Apply Sunscreen",

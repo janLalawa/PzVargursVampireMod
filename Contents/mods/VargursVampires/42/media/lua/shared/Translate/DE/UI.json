@@ -14,6 +14,7 @@
     "UI_VargursVampires_BloodExtraction_Extract": "Blut entnehmen",
     "UI_VargursVampires_BloodExtraction_Feed": "Blut trinken",
     "UI_VargursVampires_PlayerFeeding_Bite": "%1 bei\u00dfen",
+    "UI_VargursVampires_NpcBite_Reason_Distance": "Geh n\u00e4her heran.",
     "UI_VargursVampires_PlayerFeeding_Unavailable": "Geh n\u00e4her heran. Die PvP-Regeln m\u00fcssen es erlauben, diesem Spieler Blut zu saugen.",
     "UI_VargursVampires_LiveBlood_Extract": "Blut entnehmen",
     "UI_VargursVampires_ApplySunscreen": "Sonnencreme auftragen",

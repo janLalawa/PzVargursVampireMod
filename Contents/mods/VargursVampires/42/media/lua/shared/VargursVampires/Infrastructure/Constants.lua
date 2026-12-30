@@ -15,6 +15,9 @@ local Constants = {
     COMMAND_START_PLAYER_FEEDING = "StartPlayerFeeding",
     COMMAND_STOP_PLAYER_FEEDING = "StopPlayerFeeding",
     COMMAND_PLAYER_FEEDING_ANIMATION = "PlayerFeedingAnimation",
+    COMMAND_START_NPC_BITE = "StartNpcBite",
+    COMMAND_STOP_NPC_BITE = "StopNpcBite",
+    COMMAND_NPC_BITE_SOUND = "NpcBiteSound",
 }
 
 return Constants
