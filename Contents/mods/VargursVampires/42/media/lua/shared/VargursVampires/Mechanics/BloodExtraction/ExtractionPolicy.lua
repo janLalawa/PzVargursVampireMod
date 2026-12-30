@@ -19,11 +19,14 @@ function ExtractionPolicy.profile(corpse)
         return ExtractionValues.animals[corpse:getAnimalType()] or ExtractionValues.animalDefault
     end
     local data = corpse:getModData()
-    if (type(data.ProjectALifeCorpseOf) == "string" and data.ProjectALifeCorpseOf ~= "")
-        or data.ProjectALifeOwned == true or not corpse:isZombie() then
-        return ExtractionValues.human
-    end
-    return ExtractionValues.zombie
+    local isBanditCorpse = type(data.isDeadBandit) == "boolean" and data.brainId ~= nil
+    local isHumanCorpse = not corpse:isZombie()
+        or (type(data.ProjectALifeCorpseOf) == "string" and data.ProjectALifeCorpseOf ~= "")
+        or data.ProjectALifeOwned == true
+        or isBanditCorpse
+        or data.BTF_DeadKind == "npc"
+
+    return isHumanCorpse and ExtractionValues.human or ExtractionValues.zombie
 end
 
 local function animalBloodQuantity(corpse)
